@@ -52,6 +52,13 @@ jobs:
       - name: Build
         run: |
           rustup target add "$TARGET"
+          # ONNX Runtime's CoreML code calls __isPlatformVersionAtLeast. rustc links with
+          # -nodefaultlibs, and std's own copy is lost with the dist profile's LTO, so link the
+          # one in clang's runtime (#19).
+          if [ "$TARGET" = aarch64-apple-darwin ]; then
+            clang_rt="$(clang --print-resource-dir)/lib/darwin/libclang_rt.osx.a"
+            export CARGO_TARGET_AARCH64_APPLE_DARWIN_RUSTFLAGS="-C link-arg=$clang_rt"
+          fi
           cargo build --profile dist --locked --target "$TARGET" --target-dir release-target
 
       - name: Package
