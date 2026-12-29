@@ -17,6 +17,12 @@
   "packageRules": [
     { "matchManagers": ["github-actions"], "groupName": "github-actions dependencies" },
     { "matchManagers": ["github-actions"], "matchUpdateTypes": ["patch", "minor", "digest"], "automerge": true },
+    {
+      "description": "Newer macOS images run short of hosted runners; change the version by hand.",
+      "matchDatasources": ["github-runners"],
+      "matchDepNames": ["macos"],
+      "enabled": false
+    },
 
     { "matchManagers": ["cargo"], "matchUpdateTypes": ["major"], "enabled": false },
 
